@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import MobileBar from "@/components/MobileBar";
 import OpenDial from "@/components/OpenDial";
+import OrderBuilder from "@/components/OrderBuilder";
 import {
   PhoneIcon, WhatsAppIcon, MapPinIcon, ClockIcon, TruckIcon, TagIcon, StarIcon, ArrowIcon,
 } from "@/components/Icons";
@@ -44,7 +45,7 @@ const steps = [
 const faqs = [
   { q: "Are you really open at night?", a: `Yes. ${site.name} on Ambedkar Road is open 24 hours a day, 7 days a week, including Sundays and holidays. You can walk in or call at any hour.` },
   { q: "Do I need a prescription?", a: "Prescription medicines are dispensed only against a valid doctor's prescription. Over-the-counter products like pain balms, ORS or vitamins don't need one." },
-  { q: "How do I order on WhatsApp?", a: `Tap any "WhatsApp" button on this page, send a photo of your prescription or the medicine names, and we'll reply with availability and price. Our WhatsApp number is ${site.whatsapp.display}.` },
+  { q: "How do I order on WhatsApp?", a: `Use the "Order or check your medicines" list at the top of this page: add your medicines, then tap "Check availability" or "Order on WhatsApp". WhatsApp opens with your list ready to send, and we reply in the same chat. You can also message us directly on ${site.whatsapp.display}.` },
   { q: "Is delivery really free?", a: `Yes. Door delivery is free on every order, with no minimum order value. For delivery, call ${site.deliveryPhones.map((p) => p.display).join(" or ")}.` },
   // TODO(client): confirm the delivery area.
   { q: "Which areas do you deliver to?", a: `${site.deliveryArea} Call or WhatsApp us with your address and we'll confirm.` },
@@ -106,7 +107,7 @@ export default function Home() {
                 <a href={`tel:${site.phone.tel}`} className={`${btnBase} bg-brand-700 text-white shadow-lg shadow-brand-700/25 hover:bg-brand-800`}>
                   <PhoneIcon /> Call {site.phone.display}
                 </a>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className={`${btnBase} border-2 border-brand-700 bg-white text-brand-800 hover:bg-brand-50`}>
+                <a href="#order" className={`${btnBase} border-2 border-brand-700 bg-white text-brand-800 hover:bg-brand-50`}>
                   <WhatsAppIcon /> Order on WhatsApp
                 </a>
               </div>
@@ -133,6 +134,14 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* ORDER / AVAILABILITY CHECK */}
+        <Section id="order" tint eyebrow="Order on WhatsApp" title="Order or check your medicines"
+          intro="Make a list of what you need, then send it to us on WhatsApp with one tap. No app, no sign-up.">
+          <div className="mx-auto max-w-4xl" data-reveal>
+            <OrderBuilder />
+          </div>
+        </Section>
 
         {/* OFFERS TICKER */}
         <div className="ticker-wrap overflow-hidden border-y border-brand-100 bg-brand-700 py-3.5 text-white" aria-label="Offers">
@@ -184,7 +193,7 @@ export default function Home() {
         </Section>
 
         {/* HOW TO ORDER */}
-        <Section id="order" tint eyebrow="How to order" title="Order in three simple steps"
+        <Section id="how-to-order" eyebrow="How to order" title="Order in three simple steps"
           intro="No app to download. If you can send a photo on WhatsApp, you can order from us.">
           <ol className="relative grid gap-6 md:grid-cols-3 md:gap-8">
             <span aria-hidden className="draw-line absolute left-8 top-8 h-[calc(100%-4rem)] w-1 rounded bg-brand-200 md:left-[16%] md:right-[16%] md:top-8 md:h-1 md:w-auto" />
@@ -249,6 +258,9 @@ export default function Home() {
                   <div>
                     <h3 className="text-lg font-extrabold text-gray-900">Phone</h3>
                     <a href={`tel:${site.phone.tel}`} className="mt-1 block text-lg font-bold text-brand-800 underline underline-offset-4">{site.phone.display}</a>
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-lg font-bold text-brand-800 underline underline-offset-4">
+                      <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
+                    </a>
                     <p className="mt-1 text-base text-gray-600">
                       Door delivery: {site.deliveryPhones.map((p, i) => (
                         <span key={p.tel}>{i > 0 && ", "}<a className="font-semibold text-brand-800 underline underline-offset-4" href={`tel:${p.tel}`}>{p.display}</a></span>

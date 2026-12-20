@@ -1,12 +1,11 @@
 import Logo from "./Logo";
 import { WhatsAppIcon } from "./Icons";
-import { whatsappLink, defaultWhatsAppMessage } from "@/lib/site";
 
 const nav = [
-  { href: "#stock", label: "What we stock" },
-  { href: "#order", label: "How to order" },
-  { href: "#visit", label: "Visit us" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#order", label: "Order medicines", short: "Order" },
+  { href: "#stock", label: "What we stock", short: "Medicines" },
+  { href: "#visit", label: "Visit us", short: "Location" },
+  { href: "#faq", label: "FAQ", short: "FAQ" },
 ];
 
 export default function Header() {
@@ -33,9 +32,7 @@ export default function Header() {
         </nav>
 
         <a
-          href={whatsappLink(defaultWhatsAppMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#order"
           className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-700 px-4 text-base font-bold text-white shadow-sm hover:bg-brand-800"
         >
           <WhatsAppIcon className="h-5 w-5" />
@@ -53,7 +50,7 @@ export default function Header() {
                 href={n.href}
                 className="flex min-h-11 items-center justify-center px-1 text-sm font-semibold leading-tight text-gray-700 hover:bg-brand-50 hover:text-brand-800"
               >
-                {n.label.replace("What we stock", "Medicines").replace("How to order", "Order").replace("Visit us", "Location")}
+                {n.short}
               </a>
             </li>
           ))}

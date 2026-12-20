@@ -1,5 +1,5 @@
 import { PhoneIcon, WhatsAppIcon, MapPinIcon } from "./Icons";
-import { site, whatsappLink, defaultWhatsAppMessage, directionsUrl } from "@/lib/site";
+import { site, directionsUrl } from "@/lib/site";
 
 export default function MobileBar() {
   const item =
@@ -13,9 +13,7 @@ export default function MobileBar() {
         <PhoneIcon /> Call
       </a>
       <a
-        href={whatsappLink(defaultWhatsAppMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#order"
         className={`${item} bg-brand-700 text-white`}
       >
         <WhatsAppIcon /> WhatsApp

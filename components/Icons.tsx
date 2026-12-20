@@ -62,3 +62,42 @@ export const ArrowIcon = ({ className = "h-5 w-5" }: P) => (
     <path d="M5 12h14M13 5l7 7-7 7" />
   </svg>
 );
+
+export const SearchIcon = ({ className = "h-6 w-6" }: P) => (
+  <svg {...base} className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
+
+export const PillIcon = ({ className = "h-6 w-6" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z" />
+    <path d="m8.5 8.5 7 7" />
+  </svg>
+);
+
+export const PencilIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+  </svg>
+);
+
+export const TrashIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+  </svg>
+);
+
+export const StoreIcon = ({ className = "h-6 w-6" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6" />
+  </svg>
+);
+
+export const ListIcon = ({ className = "h-6 w-6" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+  </svg>
+);
