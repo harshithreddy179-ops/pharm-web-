@@ -280,7 +280,7 @@ export default function Home() {
             <h2 id="reviews-title" className="mt-3 text-3xl font-extrabold text-gray-900">See what customers say</h2>
             <p className="mx-auto mt-2 max-w-xl text-lg text-gray-600">Read genuine reviews from our customers on Google, or leave one after your visit.</p>
             {reviews.length > 0 && (
-              <ul className="mt-8 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-8 grid gap-4 text-left md:grid-cols-3">
                 {reviews.map((r, k) => (
                   <li key={r.name + k} data-reveal style={{ "--d": `${(k % 3) * 100}ms` } as React.CSSProperties}
                     className="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
@@ -289,8 +289,8 @@ export default function Home() {
                         <svg key={i} aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill={i < r.rating ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></svg>
                       ))}
                     </p>
-                    <blockquote className="mt-3 flex-1 text-base leading-relaxed text-gray-700">&ldquo;{r.text}&rdquo;</blockquote>
-                    <p className="mt-4 flex items-center justify-between text-sm">
+                    <blockquote className="mt-3 flex-1 whitespace-pre-line text-base leading-relaxed text-gray-700">&ldquo;{r.text}&rdquo;</blockquote>
+                    <p className="mt-4 flex flex-col text-sm">
                       <span className="font-bold text-gray-900">{r.name}</span>
                       <span className="text-gray-500">Review on Google</span>
                     </p>

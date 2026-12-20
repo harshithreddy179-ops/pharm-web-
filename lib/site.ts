@@ -42,9 +42,9 @@ export const site = {
   // TODO(client): confirm the delivery area (which localities / how many km).
   deliveryArea: "Door delivery in and around Karimnagar town.",
 
-  // TODO(client): replace with the exact "Reviews" link from the store's Google Business profile.
+  // Opens this store's exact Google listing (place ID).
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Keerthy+Medical+Stores+Ambedkar+Road+Karimnagar",
+    "https://www.google.com/maps/search/?api=1&query=Keerthy+Medical+Stores+Ambedkar+Road+Karimnagar&query_place_id=ChIJlbwh9_jZzDsRpLFEB4OzJtA",
 
   // TODO(client): set the real production domain once decided.
   url: "https://keerthy-medical-karimnagar.vercel.app",

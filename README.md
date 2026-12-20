@@ -19,7 +19,6 @@ All contact details, offers and links live in `lib/site.ts`.
 
 - [ ] WhatsApp number (currently +91 87126 13576) — `lib/site.ts`
 - [ ] Delivery area — `lib/site.ts`, FAQ in `app/page.tsx`
-- [ ] Exact Google reviews link from the Business Profile — `lib/site.ts`
 - [ ] Production domain — `lib/site.ts`
 - [ ] Product categories they stock — `app/page.tsx`
 - [ ] Accepted payment methods (FAQ) — `app/page.tsx`
