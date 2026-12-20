@@ -17,7 +17,7 @@ export default function Header() {
           <Logo />
         </a>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((n) => (
               <li key={n.href}>
@@ -45,7 +45,7 @@ export default function Header() {
       </div>
 
       {/* Mobile nav: short, always visible, big enough to tap */}
-      <nav aria-label="Sections" className="border-t border-gray-100 md:hidden">
+      <nav aria-label="Sections" className="border-t border-gray-100 lg:hidden">
         <ul className="grid grid-cols-4 text-center">
           {nav.map((n) => (
             <li key={n.href}>

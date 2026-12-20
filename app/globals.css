@@ -21,7 +21,7 @@ html {
 body { background: #fff; color: #1f2937; }
 
 section[id] { scroll-margin-top: 7.5rem; }
-@media (min-width: 768px) { section[id] { scroll-margin-top: 5.5rem; } }
+@media (min-width: 1024px) { section[id] { scroll-margin-top: 5.5rem; } }
 
 :focus-visible {
   outline: 3px solid #15803d;
@@ -94,3 +94,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 header.site-header { transition: box-shadow .3s, background-color .3s; }
 html[data-scrolled] header.site-header { box-shadow: 0 6px 24px -12px rgba(22, 101, 52, .35); }
+
+/* Slide-in animations start slightly off-screen; never let them cause sideways scroll */
+main { overflow-x: clip; }
