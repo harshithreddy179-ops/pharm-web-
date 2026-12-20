@@ -13,10 +13,13 @@
 }
 
 html {
-  font-size: 112.5%; /* 18px base, easy to read */
+  font-size: 100%; /* 16px on phones: standard phone reading size */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+
+@media (min-width: 640px)  { html { font-size: 106.25%; } } /* 17px tablets */
+@media (min-width: 1280px) { html { font-size: 112.5%; } } /* 18px desktops */
 
 body { background: #fff; color: #1f2937; }
 

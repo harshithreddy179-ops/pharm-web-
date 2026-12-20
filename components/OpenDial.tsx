@@ -25,7 +25,7 @@ export default function OpenDial() {
   const ticks = Array.from({ length: 24 }, (_, i) => i);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[20rem]">
+    <div className="relative mx-auto aspect-square w-full max-w-[15rem] sm:max-w-[20rem]">
       <svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Open 24 hours, every day">
         <defs>
           <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">

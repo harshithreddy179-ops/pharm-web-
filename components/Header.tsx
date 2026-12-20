@@ -22,7 +22,7 @@ export default function Header() {
               <li key={n.href}>
                 <a
                   href={n.href}
-                  className="rounded-lg px-3 py-2.5 text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-800"
+                  className="whitespace-nowrap rounded-lg px-3 py-2.5 text-base font-semibold text-gray-700 hover:bg-brand-50 hover:text-brand-800"
                 >
                   {n.label}
                 </a>
@@ -33,7 +33,7 @@ export default function Header() {
 
         <a
           href="#order"
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-700 px-4 text-base font-bold text-white shadow-sm hover:bg-brand-800"
+          className="inline-flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-brand-700 px-4 text-base font-bold text-white shadow-sm hover:bg-brand-800"
         >
           <WhatsAppIcon className="h-5 w-5" />
           <span className="hidden sm:inline">Order on WhatsApp</span>

@@ -58,14 +58,14 @@ function Section({ id, eyebrow, title, intro, children, tint = false }: {
   id: string; eyebrow: string; title: string; intro?: string; children: React.ReactNode; tint?: boolean;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative py-16 sm:py-24 ${tint ? "bg-brand-50/60" : ""}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative py-12 sm:py-20 lg:py-24 ${tint ? "bg-brand-50/60" : ""}`}>
       <div className="mx-auto max-w-6xl px-4">
         <div className="max-w-2xl" data-reveal>
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">{eyebrow}</p>
-          <h2 id={`${id}-title`} className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
-          {intro && <p className="mt-3 text-lg text-gray-600">{intro}</p>}
+          <h2 id={`${id}-title`} className="mt-2 text-[1.7rem] font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
+          {intro && <p className="mt-3 text-base text-gray-600 sm:text-lg">{intro}</p>}
         </div>
-        <div className="mt-10">{children}</div>
+        <div className="mt-7 sm:mt-10">{children}</div>
       </div>
     </section>
   );
@@ -118,7 +118,7 @@ export default function Home() {
             </div>
 
             <div data-reveal="zoom" style={{ "--d": "200ms" } as React.CSSProperties} className="relative">
-              <div className="rounded-[2.5rem] border border-brand-100 bg-white/80 p-6 shadow-[0_30px_80px_-40px_rgba(21,128,61,.45)] backdrop-blur">
+              <div className="rounded-[2rem] border border-brand-100 bg-white/80 p-5 sm:rounded-[2.5rem] sm:p-6 shadow-[0_30px_80px_-40px_rgba(21,128,61,.45)] backdrop-blur">
                 <OpenDial />
                 <div className="mt-4 grid grid-cols-2 gap-3 text-center">
                   <div className="rounded-2xl bg-brand-50 px-3 py-4">
@@ -154,19 +154,19 @@ export default function Home() {
         </div>
 
         {/* OFFERS */}
-        <section aria-label="Our offers" className="mx-auto max-w-6xl px-4 pt-16 sm:pt-20">
-          <div className="grid gap-4 md:grid-cols-3">
+        <section aria-label="Our offers" className="mx-auto max-w-6xl px-4 pt-10 sm:pt-20">
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
             {[
               { i: <ClockIcon className="h-8 w-8" />, t: "Open 24 × 7", d: site.hours + ", including Sundays and holidays." },
               { i: <TagIcon className="h-8 w-8" />, t: site.offers.discount, d: site.offers.discountNote },
               { i: <TruckIcon className="h-8 w-8" />, t: site.offers.delivery, d: site.offers.deliveryNote },
             ].map((o, k) => (
               <div key={o.t} data-reveal style={{ "--d": `${k * 100}ms` } as React.CSSProperties}
-                className="group flex items-start gap-4 rounded-3xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-700/10">
+                className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition sm:rounded-3xl sm:p-6 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-700/10">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white">{o.i}</span>
                 <div>
-                  <h3 className="text-xl font-extrabold text-gray-900">{o.t}</h3>
-                  <p className="mt-1 text-base text-gray-600">{o.d}</p>
+                  <h3 className="text-lg font-extrabold text-gray-900 sm:text-xl">{o.t}</h3>
+                  <p className="mt-1 text-sm text-gray-600 sm:text-base">{o.d}</p>
                 </div>
               </div>
             ))}
@@ -176,14 +176,14 @@ export default function Home() {
         {/* STOCK */}
         <Section id="stock" eyebrow="What we stock" title="Everything your family needs, under one roof"
           intro="From daily medicines to baby care and health devices. Not sure if we have something? Just ask on WhatsApp.">
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {categories.map((c, k) => (
               <li key={c.t} data-reveal style={{ "--d": `${(k % 4) * 80}ms` } as React.CSSProperties}
-                className="group relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-700/10">
+                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 transition duration-300 sm:rounded-3xl sm:p-6 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-700/10">
                 <span aria-hidden className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-50 transition-transform duration-500 group-hover:scale-[2.2]" />
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-brand-100 text-brand-800">{c.i}</span>
-                <h3 className="relative mt-5 text-lg font-extrabold text-gray-900">{c.t}</h3>
-                <p className="relative mt-1.5 text-base text-gray-600">{c.d}</p>
+                <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-brand-100 text-brand-800 sm:h-14 sm:w-14 sm:rounded-2xl">{c.i}</span>
+                <h3 className="relative mt-3 text-base font-extrabold leading-snug text-gray-900 sm:mt-5 sm:text-lg">{c.t}</h3>
+                <p className="relative mt-1 text-sm text-gray-600 sm:mt-1.5 sm:text-base">{c.d}</p>
               </li>
             ))}
           </ul>
@@ -216,7 +216,7 @@ export default function Home() {
               <p className="mt-1 text-base text-gray-600">
                 WhatsApp {site.whatsapp.display}. For door delivery, call{" "}
                 {site.deliveryPhones.map((p, i) => (
-                  <span key={p.tel}>{i > 0 && " or "}<a className="font-bold text-brand-800 underline underline-offset-4" href={`tel:${p.tel}`}>{p.display}</a></span>
+                  <span key={p.tel}>{i > 0 && " or "}<a className="inline-block py-2.5 font-bold text-brand-800 underline underline-offset-4" href={`tel:${p.tel}`}>{p.display}</a></span>
                 ))}.
               </p>
             </div>
@@ -257,13 +257,13 @@ export default function Home() {
                   <PhoneIcon className="h-7 w-7 shrink-0 text-brand-700" />
                   <div>
                     <h3 className="text-lg font-extrabold text-gray-900">Phone</h3>
-                    <a href={`tel:${site.phone.tel}`} className="mt-1 block text-lg font-bold text-brand-800 underline underline-offset-4">{site.phone.display}</a>
+                    <a href={`tel:${site.phone.tel}`} className="mt-1 inline-block py-2.5 text-lg font-bold text-brand-800 underline underline-offset-4">{site.phone.display}</a>
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-lg font-bold text-brand-800 underline underline-offset-4">
                       <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
                     </a>
                     <p className="mt-1 text-base text-gray-600">
                       Door delivery: {site.deliveryPhones.map((p, i) => (
-                        <span key={p.tel}>{i > 0 && ", "}<a className="font-semibold text-brand-800 underline underline-offset-4" href={`tel:${p.tel}`}>{p.display}</a></span>
+                        <span key={p.tel}>{i > 0 && ", "}<a className="inline-block py-2.5 font-semibold text-brand-800 underline underline-offset-4" href={`tel:${p.tel}`}>{p.display}</a></span>
                       ))}
                     </p>
                   </div>
