@@ -12,11 +12,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Keerthy Medical Stores, Karimnagar | 24-Hour Pharmacy",
-  description: `Open 24 hours, 7 days a week. 20% off on all items and free door delivery. Order medicines on WhatsApp or call ${site.phone.display}. ${fullAddress}.`,
+  title: "Keerthy Medical Stores, Karimnagar | 24-Hour Pharmacy, 20% Off on Medicines",
+  description: `Open 24 hours, 7 days a week. 20% off on medicines and free door delivery. Order medicines on WhatsApp or call ${site.phone.display}. ${fullAddress}.`,
   openGraph: {
-    title: "Keerthy Medical Stores, Karimnagar: open 24 hours",
-    description: "24-hour pharmacy on Ambedkar Road, Karimnagar. 20% off on all items, free door delivery.",
+    title: "Keerthy Medical Stores, Karimnagar: open 24 hours, 20% off on medicines",
+    description: "24-hour pharmacy on Ambedkar Road, Karimnagar. 20% off on medicines, free door delivery.",
     type: "website",
     locale: "en_IN",
   },

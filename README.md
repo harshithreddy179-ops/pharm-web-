@@ -25,7 +25,7 @@ All contact details, offers and links live in `lib/site.ts`.
 - [ ] Real logo (placeholder in `components/Logo.tsx` and `app/icon.svg`)
 
 Confirmed by the client: door delivery numbers +91 87126 13575 and +91 87126 13576,
-20% off on all items, free door delivery with no minimum order.
+20% off on medicines (medicines only), free door delivery with no minimum order.
 
 ## Deploy (Vercel, free)
 

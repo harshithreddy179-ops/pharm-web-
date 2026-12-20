@@ -38,7 +38,7 @@ const categories = [
 
 const steps = [
   { t: "Send your prescription", d: "Take a clear photo of your prescription (or type the medicine names) and send it to us on WhatsApp.", i: <WhatsAppIcon className="h-7 w-7" /> },
-  { t: "We confirm price & stock", d: "Our pharmacist checks availability and replies with the price, with 20% off already applied.", i: <TagIcon className="h-7 w-7" /> },
+  { t: "We confirm price & stock", d: "Our pharmacist checks availability and replies with the price, with 20% off on medicines already applied.", i: <TagIcon className="h-7 w-7" /> },
   { t: "Pick up or get it delivered", d: "Collect from the store any time, day or night, or get free door delivery.", i: <TruckIcon className="h-7 w-7" /> },
 ];
 
@@ -49,7 +49,7 @@ const faqs = [
   { q: "Is delivery really free?", a: `Yes. Door delivery is free on every order, with no minimum order value. For delivery, call ${site.deliveryPhones.map((p) => p.display).join(" or ")}.` },
   // TODO(client): confirm the delivery area.
   { q: "Which areas do you deliver to?", a: `${site.deliveryArea} Call or WhatsApp us with your address and we'll confirm.` },
-  { q: "Does the 20% discount apply to everything?", a: "Yes. You get 20% off on all items in the store." },
+  { q: "Does the 20% discount apply to everything?", a: "No. The 20% discount is on medicines only." },
   // TODO(client): confirm accepted payment methods.
   { q: "How can I pay?", a: "You can pay at the store or on delivery. Ask us about UPI and card options when you order." },
 ];
@@ -75,7 +75,7 @@ const btnBase = "inline-flex min-h-14 items-center justify-center gap-3 rounded-
 
 export default function Home() {
   const wa = whatsappLink(defaultWhatsAppMessage);
-  const offerItems = ["Open 24 hours", "20% off on all items", "Free door delivery", "No minimum order", "Order on WhatsApp"];
+  const offerItems = ["Open 24 hours", "20% off on medicines", "Free door delivery", "No minimum order", "Order on WhatsApp"];
 
   return (
     <>
@@ -99,9 +99,12 @@ export default function Home() {
               <h1 data-reveal style={{ "--d": "80ms" } as React.CSSProperties} className="mt-4 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
                 Open <span className="relative whitespace-nowrap text-brand-700">24&nbsp;hours<svg aria-hidden viewBox="0 0 300 12" className="absolute -bottom-2 left-0 w-full text-brand-200" preserveAspectRatio="none"><path d="M2 9c60-6 180-8 296-3" stroke="currentColor" strokeWidth="6" fill="none" strokeLinecap="round" /></svg></span>,
                 <br className="hidden sm:block" /> every day.
+                <span className="mt-4 flex w-fit items-center gap-2 rounded-2xl bg-brand-700 px-4 py-2 text-[1.6rem] leading-tight text-white shadow-lg shadow-brand-700/25 sm:mt-5 sm:text-4xl lg:text-5xl">
+                  20% off on medicines
+                </span>
               </h1>
               <p data-reveal style={{ "--d": "160ms" } as React.CSSProperties} className="mt-4 max-w-xl text-lg leading-relaxed text-gray-600 sm:mt-6 sm:text-xl">
-                <span className="hidden sm:inline">{site.legalName}, {site.branch}. </span>Medicines when you need them, at 2 PM or 2 AM, with <strong className="text-gray-900">20% off on all items</strong> and <strong className="text-gray-900">free door delivery</strong>.
+                <span className="hidden sm:inline">{site.legalName}, {site.branch}. </span>Medicines when you need them, at 2 PM or 2 AM, with <strong className="text-gray-900">20% off on medicines</strong> and <strong className="text-gray-900">free door delivery</strong>.
               </p>
               <div data-reveal style={{ "--d": "240ms" } as React.CSSProperties} className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <a href={`tel:${site.phone.tel}`} className={`${btnBase} bg-brand-700 text-white shadow-lg shadow-brand-700/25 hover:bg-brand-800`}>
@@ -123,7 +126,7 @@ export default function Home() {
                 <div className="mt-4 grid grid-cols-2 gap-3 text-center">
                   <div className="rounded-2xl bg-brand-50 px-3 py-4">
                     <p className="text-3xl font-extrabold text-brand-700">20%</p>
-                    <p className="text-sm font-semibold text-gray-700">off on all items</p>
+                    <p className="text-sm font-semibold text-gray-700">off on medicines</p>
                   </div>
                   <div className="rounded-2xl bg-brand-50 px-3 py-4">
                     <p className="text-3xl font-extrabold text-brand-700">Free</p>

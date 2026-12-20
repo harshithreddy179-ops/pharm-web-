@@ -33,8 +33,8 @@ export const site = {
 
   // Offers stated by the client.
   offers: {
-    discount: "20% off on all items",
-    discountNote: "Flat 20% discount on every item in the store.",
+    discount: "20% off on medicines",
+    discountNote: "Flat 20% discount on all medicines.",
     delivery: "Free door delivery",
     deliveryNote: "Free door delivery on every order. No minimum order value.",
   },
